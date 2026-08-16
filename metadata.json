@@ -1,0 +1,6 @@
+{
+  "name": "BLAZE — Premium Chili Oil",
+  "description": "Cinematic, dark luxury e-commerce experience for BLAZE Chili Oil. Bold heat. Deep flavor. Zero apologies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

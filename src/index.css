@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bebas Neue', 'Anton', 'Oswald', sans-serif;
+  --font-heading: 'Anton', 'Oswald', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --color-blaze-black: #050505;
+  --color-blaze-charcoal: #111111;
+  --color-blaze-darkgray: #1a1a1a;
+  --color-blaze-crimson: #C41616;
+  --color-blaze-burgundy: #5C0808;
+  --color-blaze-amber: #B85C16;
+  --color-blaze-offwhite: #F2EEE8;
+  --color-blaze-muted: #8E8A85;
+}
+
+@layer base {
+  body {
+    background-color: #050505;
+    color: #F2EEE8;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+}
+
+/* Custom Film Grain */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Crimson Glow Utilities */
+.crimson-glow {
+  box-shadow: 0 0 50px -10px rgba(196, 22, 22, 0.4);
+}
+
+.crimson-glow-strong {
+  box-shadow: 0 0 80px 0px rgba(196, 22, 22, 0.6);
+}
+
+.crimson-text-glow {
+  text-shadow: 0 0 30px rgba(196, 22, 22, 0.5);
+}
+
+.crimson-border-glow {
+  border-color: rgba(196, 22, 22, 0.4);
+  box-shadow: 0 0 20px rgba(196, 22, 22, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C41616;
+}
+
+/* Hide default cursor on desktop when custom cursor active */
+@media (min-width: 1024px) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active input {
+    cursor: none !important;
+  }
+}
+
+/* Red rim light effect */
+.bottle-rim-glow {
+  filter: drop-shadow(0 0 35px rgba(196, 22, 22, 0.45)) drop-shadow(0 15px 40px rgba(0, 0, 0, 0.9));
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes smokeFloat {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-15px) scale(1.1) rotate(2deg);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.25;
+  }
+}
+
+.animate-smoke {
+  animation: smokeFloat 10s ease-in-out infinite;
+}
+
